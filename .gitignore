@@ -1,0 +1,23 @@
+# Dependencies & Environment
+/vendor/
+node_modules/
+
+# OS and Editor Temporary Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.bak
+*.raw.png
+
+# JANGAN ABAIKAN ASET PENTING BERIKUT:
+!aplikasi/gambar/*.jpg
+!aplikasi/gambar/*.png
+!aplikasi/gambar/*.webp
+!screenshots/*.png
+!screenshots/MANIFEST.md
+!database/latihan1.sql
+!laporan/Laporan_Lab9Web.docx
+!laporan/Laporan_Lab9Web.pdf
