@@ -147,38 +147,109 @@ Aplikasi mengimplementasikan tabel pemetaan rute (*Whitelist Routing*) pada `apl
 
 ---
 
-## 7. Dokumentasi Tangkapan Layar Pengujian Asli
-Seluruh gambar pengujian di bawah ini adalah **tangkapan layar ASLI** dari aplikasi yang benar-benar dijalankan pada lingkungan lokal XAMPP (Apache + MariaDB) dan peramban Chrome. Setiap berkas memiliki hash SHA-256 unik tanpa duplikasi:
+## 7. Dokumentasi Tangkapan Layar Pengujian Asli (Galeri Visual)
 
-| No | Berkas Gambar | Deskripsi Pengujian & Kondisi Sistem |
-| :---: | :--- | :--- |
-| 1 | `01-xampp-control.png` | Panel Kontrol XAMPP dengan modul Apache & MySQL aktif (PERLU DIAMBIL MANUAL). |
-| 2 | `02-struktur-folder.png` | Panel Explorer VS Code struktur folder proyek Lab9Web (PERLU DIAMBIL MANUAL). |
-| 3 | `03-include-berhasil.png` | Pemanggilan file `pesan.php` berhasil menggunakan konstruksi `include`. |
-| 4 | `04-include-file-hilang.png` | Pengujian `include` saat file hilang: muncul pesan peringatan `E_WARNING`, baris selanjutnya tetap dieksekusi. |
-| 5 | `05-require-file-hilang.png` | Pengujian `require` saat file hilang: muncul pesan `Fatal Error`, eksekusi skrip berhenti seketika. |
-| 6 | `06-template-home.png` | Halaman Beranda (`home.php`) menggunakan template header dan footer bersama. |
-| 7 | `07-template-about.png` | Halaman Tentang Kami (`about.php`) menggunakan template modular seragam. |
-| 8 | `08-function-demo.png` | Demonstrasi berbagai implementasi fungsi pada `latihan-function.php`. |
-| 9 | `09-helper-dua-halaman.png` | Pembuktian pemanggilan pustaka helper dari halaman kedua (`contoh-panggil.php`). |
-| 10 | `10-phpmyadmin-data-awal.png` | Kondisi data awal tabel `data_barang` pada phpMyAdmin (tepat 3 baris smartphone, stok 5). |
-| 11 | `11-router-dashboard.png` | Tampilan Dashboard aplikasi melalui Front Controller Router (`page=dashboard`). |
-| 12 | `12-router-barang-list.png` | Tampilan daftar barang inventaris melalui router dengan format Rupiah. |
-| 13 | `13-router-barang-add.png` | Formulir penambahan data barang baru terproteksi token CSRF. |
-| 14 | `14-validasi-tambah-error.png` | Pengujian validasi server-side saat formulir dikirimkan dengan input kosong/negatif. |
-| 15 | `15-tambah-sukses.png` | Penambahan data barang Laptop baru berhasil, muncul Flash Message notifikasi sukses. |
-| 16 | `16-ubah-form.png` | Formulir ubah data terisi otomatis dengan rekaman data lama dari database. |
-| 17 | `17-ubah-sukses.png` | Pembaruan data stok barang menjadi 7 unit berhasil disimpan ke database. |
-| 18 | `18-hapus-konfirmasi.png` | Dialog konfirmasi keamanan antarmuka sebelum aksi penghapusan diproses. |
-| 19 | `19-hapus-sukses.png` | Penghapusan data barang uji berhasil diproses via metode HTTP POST dan token CSRF. |
-| 20 | `20-router-404-tidak-terdaftar.png` | Pengujian rute tidak terdaftar (`page=admin/rahasia`) menghasilkan status HTTP 404. |
-| 21 | `21-router-page-kosong-dan-array.png` | Pengujian parameter kosong (`?page=`) dan injeksi array ditangani aman tanpa crash. |
-| 22 | `22-uji-path-traversal.png` | Pengujian serangan Directory Path Traversal (`?page=../config/database`) diblokir router. |
-| 23 | `23-uji-sql-injection.png` | Uji SQL Injection: payload `' OR '1'='1' --` tersimpan aman sebagai teks biasa berkat PDO. |
-| 24 | `24-uji-xss.png` | Uji XSS: payload `<script>` dinetralkan sempurna oleh helper `e()` menjadi entitas HTML. |
-| 25 | `25-menu-aktif.png` | Fitur tantangan menu aktif: tombol navigasi otomatis ter-highlight sesuai rute. |
-| 26 | `26-tampilan-mobile.png` | Tampilan responsif aplikasi pada viewport resolusi ponsel pintar (lebar 390px). |
-| 27 | `27-phpmyadmin-kondisi-akhir.png` | Kondisi akhir tabel phpMyAdmin setelah data uji dibersihkan (kembali tepat 3 rekaman awal). |
+Seluruh gambar di bawah ini adalah **tangkapan layar ASLI** dari aplikasi yang benar-benar dijalankan pada lingkungan lokal XAMPP (Apache + MariaDB) dan peramban Chrome. Setiap gambar di bawah ini memiliki hash SHA-256 unik tanpa duplikasi:
+
+---
+
+### A. Uji Konstruksi Pemanggilan Berkas (Include vs Require)
+**1. Pemanggilan Berhasil dengan `include`:**
+![03-include-berhasil](screenshots/03-include-berhasil.png)
+
+**2. Pengujian Saat File Hilang (`include` memicu Warning, baris setelahnya tetap jalan):**
+![04-include-file-hilang](screenshots/04-include-file-hilang.png)
+
+**3. Pengujian Saat File Hilang (`require` memicu Fatal Error, eksekusi berhenti seketika):**
+![05-require-file-hilang](screenshots/05-require-file-hilang.png)
+
+---
+
+### B. Modularisasi Tata Letak (Template Bersama)
+**1. Halaman Beranda (`home.php`):**
+![06-template-home](screenshots/06-template-home.png)
+
+**2. Halaman Tentang Kami (`about.php`):**
+![07-template-about](screenshots/07-template-about.png)
+
+---
+
+### C. Pustaka Fungsi Bersama (Helpers & Reusabilitas)
+**1. Demonstrasi Function Modular dengan Type Hints (`latihan-function.php`):**
+![08-function-demo](screenshots/08-function-demo.png)
+
+**2. Pembuktian Pemanggilan Helper dari Halaman Kedua (`contoh-panggil.php`):**
+![09-helper-dua-halaman](screenshots/09-helper-dua-halaman.png)
+
+---
+
+### D. Kondisi Awal Basis Data (phpMyAdmin)
+![10-phpmyadmin-data-awal](screenshots/10-phpmyadmin-data-awal.png)
+
+---
+
+### E. Front Controller Router & Keamanan Whitelist
+**1. Halaman Dashboard Aplikasi (`page=dashboard`):**
+![11-router-dashboard](screenshots/11-router-dashboard.png)
+
+**2. Penanganan Rute Tidak Terdaftar (`page=admin/rahasia` -> HTTP 404):**
+![20-router-404-tidak-terdaftar](screenshots/20-router-404-tidak-terdaftar.png)
+
+**3. Penanganan Parameter Kosong & Array (`?page=` -> HTTP 404):**
+![21-router-page-kosong-dan-array](screenshots/21-router-page-kosong-dan-array.png)
+
+**4. Pemblokiran Eksploitasi Directory Path Traversal (`page=../config/database`):**
+![22-uji-path-traversal](screenshots/22-uji-path-traversal.png)
+
+---
+
+### F. Operasi CRUD Data Barang Berbasis PDO
+**1. Daftar Inventaris Barang (`barang/list`):**
+![12-router-barang-list](screenshots/12-router-barang-list.png)
+
+**2. Formulir Tambah Data Barang Baru (`barang/add`):**
+![13-router-barang-add](screenshots/13-router-barang-add.png)
+
+**3. Validasi Server-Side Form Tambah (Input Kosong / Negatif):**
+![14-validasi-tambah-error](screenshots/14-validasi-tambah-error.png)
+
+**4. Penambahan Barang Berhasil (Muncul Flash Message Sukses):**
+![15-tambah-sukses](screenshots/15-tambah-sukses.png)
+
+**5. Formulir Ubah Barang Terisi Nilai Lama (`barang/edit`):**
+![16-ubah-form](screenshots/16-ubah-form.png)
+
+**6. Perubahan Data Berhasil Disimpan:**
+![17-ubah-sukses](screenshots/17-ubah-sukses.png)
+
+**7. Dialog Konfirmasi Keamanan Penghapusan:**
+![18-hapus-konfirmasi](screenshots/18-hapus-konfirmasi.png)
+
+**8. Penghapusan Berhasil Diproses Melalui HTTP POST + Token CSRF:**
+![19-hapus-sukses](screenshots/19-hapus-sukses.png)
+
+---
+
+### G. Pengujian Keamanan Lanjutan (SQL Injection & XSS)
+**1. Uji SQL Injection (Payload `' OR '1'='1' --` Tersimpan Aman Sebagai Teks Biasa):**
+![23-uji-sql-injection](screenshots/23-uji-sql-injection.png)
+
+**2. Uji Cross-Site Scripting (Payload `<script>` Dinetralkan oleh Helper `e()`):**
+![24-uji-xss](screenshots/24-uji-xss.png)
+
+---
+
+### H. Fitur Tantangan (Menu Aktif & Tampilan Mobile)
+**1. Penanda Status Menu Navigasi Aktif Otomatis:**
+![25-menu-aktif](screenshots/25-menu-aktif.png)
+
+**2. Tampilan Responsif pada Layar Smartphone Mobile (Lebar 390px):**
+![26-tampilan-mobile](screenshots/26-tampilan-mobile.png)
+
+---
+
+### I. Kondisi Akhir Basis Data (Setelah Pembersihan Data Uji)
+![27-phpmyadmin-kondisi-akhir](screenshots/27-phpmyadmin-kondisi-akhir.png)
 
 ---
 
